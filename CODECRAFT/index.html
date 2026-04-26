@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCraft - Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="website icon" type="png" href="logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="#home"><img src="logo.png" alt="CodeCraft Logo"></a>
+        </div>
+        <div class="nav-menu">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Service</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <button class="btnlogin-popup">Login</button>
+        </div>
+
+        <div class="hamburger-menu">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <video class="background-video" autoplay loop muted playsinline>
+            <source src="pintumv.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero-content">
+            <h1>Mulai Petualangan Python-mu!</h1>
+            <p class="tagline">CodeCraft: Belajar Python secara visual dan interaktif. Kembangkan logika matematis, bukan sekadar menghafal sintaks.</p>
+            <button class="cta-btn">START YOUR ADVENTURE</button>
+        </div>
+    </section>
+
+    <!-- Halaman Login -->
+    <div class="wrapper">
+        <span class="icon-close"><ion-icon name="close"></ion-icon></span>
+        <div class="form-box login">
+            <h2>Login</h2>
+            <form action="login.php" method="POST">
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                    <input type="email" name="email" required>
+                    <label>Email</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                    <input type="password" name="password" required>
+                    <label>Password</label>
+                </div>
+                <div class="remember-forgot">
+                    <label><input type="checkbox">Remember me</label>
+                    <a href="#">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn">Login</button>
+                <div class="login-register">
+                    <p>Don't have an account? <a href="#" class="register-link">Register</a></p>
+                </div>
+            </form>
+        </div>
+
+        <div class="form-box register">
+            <h2>Registration</h2>
+            <form action="register.php" method="POST">
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="person"></ion-icon></span>
+                    <input type="text" name="username" required>
+                    <label>Username</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="mail"></ion-icon></span>
+                    <input type="email" name="email" required>
+                    <label>Email</label>
+                </div>
+                <div class="input-box">
+                    <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+                    <input type="password" name="password" required>
+                    <label>Password</label>
+                </div>
+                <div class="remember-forgot">
+                    <label><input type="checkbox">Agree to the terms & condition </label>
+                </div>
+                <button type="submit" class="btn">Register</button>
+                <div class="login-register">
+                    <p>Already have an account? <a href="#" class="login-link">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>Buka Peti Harta Karun Fitur Kami</h2>
+        
+        <div class="scroller-wrapper">
+            <div class="cards">
+                <div class="card">
+                    <h3>Modul Pembelajaran</h3>
+                    <p>Materi Python dasar (variabel, perulangan, fungsi) disajikan dengan visualisasi.</p>
+                </div>
+                <div class="card">
+                    <h3>Live Coding</h3>
+                    <p>Tulis & jalankan kode langsung di browser tanpa instalasi.</p>
+                </div>
+                <div class="card">
+                    <h3>Kuis Adaptif</h3>
+                    <p>Soal interaktif yang menyesuaikan tingkat pemahamanmu.</p>
+                </div>
+                <div class="card">
+                    <h3>Proyek Mini</h3>
+                    <p>Proyek berbasis kehidupan nyata untuk melatih kreativitas & logika matematika.</p>
+                </div>
+                <div class="card">
+                    <h3>Progress Tracker</h3>
+                    <p>Lihat capaian, skor, dan progres belajarmu.</p>
+                </div>
+                <div class="card">
+                    <h3>Child-Friendly Interface</h3>
+                    <p>Tampilan cerah, ikon intuitif, dan navigasi sederhana.</p>
+                </div>
+                <!--Duplicate-->
+                <div class="card">
+                    <h3>Modul Pembelajaran</h3>
+                    <p>Materi Python dasar (variabel, perulangan, fungsi) disajikan dengan visualisasi.</p>
+                </div>
+                <div class="card">
+                    <h3>Live Coding</h3>
+                    <p>Tulis & jalankan kode langsung di browser tanpa instalasi.</p>
+                </div>
+                <div class="card">
+                    <h3>Kuis Adaptif</h3>
+                    <p>Soal interaktif yang menyesuaikan tingkat pemahamanmu.</p>
+                </div>
+                <div class="card">
+                    <h3>Proyek Mini</h3>
+                    <p>Proyek berbasis kehidupan nyata untuk melatih kreativitas & logika matematika.</p>
+                </div>
+                <div class="card">
+                    <h3>Progress Tracker</h3>
+                    <p>Lihat capaian, skor, dan progres belajarmu.</p>
+                </div>
+                <div class="card">
+                    <h3>Child-Friendly Interface</h3>
+                    <p>Tampilan cerah, ikon intuitif, dan navigasi sederhana.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audience Section -->
+    <section class="audience">
+        <h2>Untuk Para Petualang Muda</h2>
+        <p>Dirancang khusus untuk Siswa SD (Kelas 4-6), SMP, dan SMA Awal. Serta sempurna untuk Guru & Sekolah atau Komunitas Belajar yang mencari media interaktif.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="columns">
+            <div class="column">
+                <h3>CodeCraft</h3>
+                <p>Platform edukasi Python interaktif berbasis literasi digital matematis.</p>
+            </div>
+                <div class="column">
+                    <h3>Tautan Cepat</h3>
+
+                    <div class="quick-links">
+                        <a href="#home">Home</a>
+                        <a href="#features">Service</a>
+                        <a href="#contact">Kontak</a>
+                        <a href="#">Login</a>
+                    </div>
+                </div>
+            <div class="column">
+                <h3>Media Sosial</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Github"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 CodeCraft - Kelompok 1, Universitas Negeri Malang.
+        </div>
+    </footer>
+    
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <script src="app.js"></script>
+</body>
+</html>

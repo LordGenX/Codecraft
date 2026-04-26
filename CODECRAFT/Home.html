@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pixel Dungeon - Homepage</title>
+    <link rel="stylesheet" href="home.css" />
+    <link rel="website icon" type="png" href="logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="#home"><img src="logo.png" alt="CodeCraft Logo"></a>
+        </div>
+
+        <button class="nav-btn home-btn"><span>🏠 Home</span></button>
+        <button class="nav-btn subscription-btn"><span>💎 Subscription</span></button>
+        <button class="nav-btn achievements-btn"><span>🏆 Achievements</span></button>
+        <button class="nav-btn userinfo-btn"><span>👤 User Info</span></button>        
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Adventure Progress Section -->
+        <section class="adventure-progress">
+            <h2>Your Adventure Progress</h2>
+            <video class="backgroundhome-video" autoplay loop muted playsinline>
+                <source src="progress.mp4" type="video/mp4">
+            </video>
+            <div class="progress-dungeon">
+                <div class="progress-bar-container" aria-label="Progress petualangan user 75% complete">
+                    <div class="progress-bar" style="width: 75%;">
+                        <span class="progress-text">75% COMPLETE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <button class="feature-btn python-basics">
+                <div class="icon snake-icon"></div>
+                <span>Dasar Python</span>
+            </button>
+            <button class="feature-btn living-code">
+                <div class="icon creature-icon"></div>
+                <span>Living Code</span>
+            </button>
+            <button class="feature-btn adaptive-quiz">
+                <div class="icon scroll-icon"></div>
+                <span>Kuis Adaptif</span>
+            </button>
+            <button class="feature-btn mini-projects">
+                <div class="icon hammer-icon"></div>
+                <span>Proyek Mini</span>
+            </button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="columns">
+            <div class="column">
+                <h3>CodeCraft</h3>
+                <p>Platform edukasi Python interaktif berbasis literasi digital matematis.</p>
+            </div>
+                <div class="column">
+                    <h3>Tautan Cepat</h3>
+
+                    <div class="quick-links">
+                        <a href="#home">Home</a>
+                        <a href="#features">Subscription</a>
+                        <a href="#contact">Achievements</a>
+                        <a href="#">User Info</a>
+                        <a href="#">About Us</a>
+                    </div>
+                </div>
+            <div class="column">
+                <h3>Media Sosial</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Github"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 CodeCraft - Kelompok 1, Universitas Negeri Malang.
+        </div>
+    </footer>
+
+    <script>
+        // Saat tombol "Kuis Adaptif" diklik → pindah ke halaman quiz.html
+        document.querySelector(".adaptive-quiz").addEventListener("click", function() {
+            window.location.href = "quiz adaptive.html"; 
+        });
+
+        document.querySelector(".python-basics").addEventListener("click", function() {
+            window.location.href = "dasar python.html"; 
+        });
+
+        document.querySelector(".living-code").addEventListener("click", function() {
+            window.location.href = "livecode.html"; 
+        });
+
+        document.querySelector(".mini-projects").addEventListener("click", function() {
+            window.location.href = "mini projek.html"; 
+        });
+
+        document.querySelector(".home-btn").addEventListener("click", function() {
+            window.location.href = "Home.html"; 
+        });
+
+        document.querySelector(".subscription-btn").addEventListener("click", function() {
+            window.location.href = "subs.html"; 
+        });
+
+        document.querySelector(".achievements-btn").addEventListener("click", function() {
+            window.location.href = "achiev.html"; 
+        });
+
+        document.querySelector(".userinfo-btn").addEventListener("click", function() {
+            window.location.href = "user.html"; 
+        });
+    </script>
+
+</body>
+</html>

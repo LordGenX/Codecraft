@@ -1,0 +1,509 @@
+:root {
+    /* Color Palette - Dungeon Theme */
+    --bg-color: #201e2e;       /* Dark Slate */
+    --card-bg: #2d2b40;        /* Lighter Slate */
+    --text-color: #e0e0e0;     /* Off-white */
+    --accent-free: #a0a0a0;    /* Silver */
+    --accent-pro: #f1c40f;     /* Gold */
+    --accent-plus: #9b59b6;    /* Mystic Purple */
+    --btn-shadow: #000000;
+    --border-color: #4a4766;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'VT323', monospace; /* Font utama untuk text */
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 0;
+
+    background-image: linear-gradient(rgba(30, 30, 30, 0.85), rgba(30, 30, 30, 0.85)), url('bghome.png');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    color: #f0e6d2;
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    padding-top: 100px;
+}
+
+/* Navbar */
+.navbar .logo {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    transform: translateY(-20%);
+    z-index: 101;
+}
+
+.navbar .logo img {
+    height: 200px;
+    width: auto;
+    display: block;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px;
+    background-color: #1a1a1a;
+    border-bottom: 5px solid #8b4513; /* pixel border */
+}
+
+/* --- GAYA TOMBOL BATU DUNGEON --- */
+
+.nav-btn {
+    /* Font & Layout */
+    font-family: 'Press Start 2P', cursive, monospace;
+    font-size: 10px; /* Sedikit dikecilkan agar muat */
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: all 0.1s;
+
+    /* WARNA BATU DASAR */
+    background-color: #4a4a5a; /* Abu-abu kebiruan gelap (batu dingin) */
+    color: #c0c0c0; /* Warna tulisan abu-abu terang (seperti pahatan) */
+    
+    /* EFEK 3D KOTAK (Tanpa Radius) */
+    border-radius: 0;
+    
+    /* Border Bevel (Pencahayaan Batu) */
+    border-top: 3px solid #7e7e8e;   /* Highlight (Cahaya dari atas) */
+    border-left: 3px solid #7e7e8e;
+    border-right: 3px solid #2a2a3a; /* Shadow (Bayangan) */
+    border-bottom: 3px solid #2a2a3a;
+    
+    /* Bayangan Drop Shadow kasar */
+    box-shadow: 4px 4px 0px #111; 
+    
+    /* Agar tombol tidak tumpang tindih */
+    margin-bottom: 4px; 
+}
+
+/* EFEK TEKAN (ACTIVE) */
+.nav-btn:active {
+    transform: translate(3px, 3px); /* Tombol turun */
+    box-shadow: 0px 0px 0px #000;   /* Bayangan hilang */
+    
+    /* Membalik pencahayaan (efek cekung) */
+    border-top: 3px solid #2a2a3a;
+    border-left: 3px solid #2a2a3a;
+    border-right: 3px solid #7e7e8e;
+    border-bottom: 3px solid #7e7e8e;
+}
+
+/* --- WARNA RUNE (HOVER EFFECT) --- */
+/* Saat di-hover, batu tetap abu-abu, tapi teks/ikon menyala */
+
+/* Home: Menyala Oranye/Emas */
+.home-btn:hover {
+    color: #ffcc00;
+    text-shadow: 0 0 5px #ffcc00; /* Efek glowing */
+    border-color: #ffcc00 #4a2c00 #4a2c00 #ffcc00; /* Border ikut beraksi */
+}
+
+/* Subscription: Menyala Biru Berlian */
+.subscription-btn:hover {
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff;
+    border-color: #00ffff #004455 #004455 #00ffff;
+}
+
+/* Achievements: Menyala Kuning Piala */
+.achievements-btn:hover {
+    color: #ffea00;
+    text-shadow: 0 0 5px #ffea00;
+    border-color: #ffea00 #665500 #665500 #ffea00;
+}
+
+/* User Info: Menyala Ungu Magic */
+.userinfo-btn:hover {
+    color: #d896ff;
+    text-shadow: 0 0 5px #d896ff;
+    border-color: #d896ff #440066 #440066 #d896ff;
+}
+
+.main-container {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    margin-bottom: 4rem;
+    text-align: center;
+}
+
+/* Header Styles */
+.header {
+    margin-bottom: 3rem;
+}
+
+.pixel-title {
+    font-family: 'Press Start 2P', cursive; /* Font judul pixel tebal */
+    font-size: 2rem;
+    color: var(--accent-pro);
+    text-shadow: 4px 4px 0px #000;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #8f8ba8;
+}
+
+/* Grid Layout */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    align-items: start; /* Supaya kartu tidak stretch paksa */
+}
+
+/* Card Styles (Base) */
+.card {
+    background-color: var(--card-bg);
+    border: 4px solid var(--border-color);
+    padding: 0;
+    position: relative;
+    /* Hard Shadow untuk efek retro */
+    box-shadow: 8px 8px 0px var(--btn-shadow); 
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    padding: 1.5rem;
+    border-bottom: 4px solid var(--border-color);
+    background: rgba(0,0,0,0.2);
+}
+
+.tier-name {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.price {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.period {
+    font-size: 1.2rem;
+    color: #8f8ba8;
+}
+
+/* Card Body */
+.card-body {
+    padding: 1.5rem;
+    text-align: left;
+    flex-grow: 1; /* Mendorong footer ke bawah agar sejajar */
+}
+
+.feature-list {
+    list-style: none;
+}
+
+.feature-list li {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: flex-start;
+    line-height: 1.2;
+}
+
+.feature-list .icon {
+    margin-right: 10px;
+    min-width: 20px;
+}
+
+/* Card Footer & Buttons */
+.card-footer {
+    padding: 1.5rem;
+    border-top: 4px solid var(--border-color);
+    background: rgba(0,0,0,0.1);
+}
+
+.btn-pixel {
+    width: 100%;
+    padding: 1rem;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border: none;
+    background-color: #555;
+    color: white;
+    box-shadow: 4px 4px 0px #000; /* Tombol timbul */
+    position: relative;
+    transition: all 0.1s;
+}
+
+.btn-pixel:active {
+    top: 4px;
+    left: 4px;
+    box-shadow: 0px 0px 0px #000; /* Efek ditekan */
+}
+
+/* --- TIER SPECIFIC STYLES --- */
+
+/* Free Tier */
+.card-free {
+    border-color: var(--accent-free);
+}
+.card-free .tier-name { color: var(--accent-free); }
+
+/* Pro Tier (Highlighted) */
+.card-pro {
+    border-color: var(--accent-pro);
+    transform: scale(1.05); /* Sedikit lebih besar */
+    z-index: 2;
+}
+.card-pro .tier-name { color: var(--accent-pro); }
+.card-pro .btn-primary { background-color: var(--accent-pro); color: #201e2e; }
+
+/* Badge Popular */
+.badge-rec {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-pro);
+    color: var(--bg-color);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid #fff;
+    box-shadow: 4px 4px 0px #000;
+}
+
+/* Pro Plus Tier */
+.card-pro-plus {
+    border-color: var(--accent-plus);
+}
+.card-pro-plus .tier-name { color: var(--accent-plus); }
+.card-pro-plus .btn-legendary { background-color: var(--accent-plus); }
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .card-pro {
+        transform: scale(1); /* Reset scale di HP */
+    }
+}
+
+/* --- ADVANCED HOVER EFFECTS --- */
+
+/* 1. Persiapan Container untuk Ikon Melayang */
+.card-header {
+    position: relative;
+    /* Pastikan z-index header di atas ikon yang akan muncul */
+    z-index: 1; 
+    overflow: visible; /* Biarkan ikon keluar dari kotak header */
+}
+
+/* 2. Membuat Ikon Sembunyi (Pseudo-elements) */
+.card-header::before,
+.card-header::after {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) scale(0); /* Mulai dari kecil/hilang */
+    font-size: 2rem;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efek membal (bouncy) */
+}
+
+/* Mengambil ikon dari atribut HTML yang kita tambahkan tadi */
+.card-header::before {
+    content: attr(data-left);
+    left: 10px; /* Posisi awal tersembunyi di dalam */
+}
+
+.card-header::after {
+    content: attr(data-right);
+    right: 10px; /* Posisi awal tersembunyi di dalam */
+}
+
+/* --- ANIMASI SAAT HOVER (ACTION!) --- */
+
+/* A. Gerakan Ikon "Pop-Out" */
+.card:hover .card-header::before {
+    opacity: 1;
+    transform: translateY(-50%) scale(1) rotate(-15deg); /* Muncul & miring sedikit */
+    left: -40px; /* Geser keluar ke kiri */
+}
+
+.card:hover .card-header::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1) rotate(15deg);
+    right: -40px; /* Geser keluar ke kanan */
+}
+
+/* B. Efek Levitasi Super (Ganti hover lama) */
+.card {
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Naik lebih tinggi (sebelumnya -5px) */
+    /* Bayangan makin jauh ke bawah, memberikan ilusi ketinggian */
+    box-shadow: 16px 16px 0px rgba(0,0,0,0.5); 
+    z-index: 10; /* Pastikan kartu melayang di atas elemen lain */
+}
+
+/* C. Efek Border Glowing (Sesuai Tier) */
+
+/* Free Tier Glow */
+.card-free:hover {
+    border-color: #fff; /* Bersinar putih */
+}
+
+/* Pro Tier Glow */
+.card-pro:hover {
+    border-color: #ffeaa7; /* Emas muda */
+    background-color: #38354f; /* Sedikit lebih terang backgroundnya */
+}
+.card-pro:hover .badge-rec {
+    background-color: #ffeaa7;
+    color: #000;
+    animation: none; /* Stop bounce saat di-hover supaya fokus */
+    transform: translateX(-50%) scale(1.1); /* Badge membesar */
+}
+
+/* Pro Plus Tier Glow */
+.card-pro-plus:hover {
+    border-color: #d980fa; /* Ungu neon */
+    background-color: #3e3b55;
+}
+
+/* D. Tombol "Ready" State */
+.card:hover .btn-pixel {
+    transform: scale(1.05); /* Tombol ikutan membesar sedikit */
+    box-shadow: 6px 6px 0px rgba(0,0,0,0.8);
+}
+
+/* Footer */
+.footer {
+    background-color: #1a1a1a;
+    padding: 40px 20px 20px; /* Beri padding atas lebih banyak */
+    border-top: 4px solid #8b4513;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.footer .columns {
+    display: flex;
+    max-width: 1200px;
+    flex-wrap: wrap; /* Penting untuk mobile */
+    justify-content: space-between; /* Memberi jarak merata */
+    align-items: flex-start; /* KUNCI: Membuat semua rata atas */
+    margin: 0 auto;
+    gap: 20px; /* Memberi jarak jika wrap di layar kecil */
+}
+
+.footer .column {
+    /* KUNCI: Membuat 3 kolom sama rata di desktop */
+    flex: 1; 
+    min-width: 250px; /* Lebar minimum sebelum "turun" */
+    /* padding: 0 15px; */
+}
+
+.footer .column h3 {
+    font-family: 'Press Start 2P', cursive;
+    color: #ffd700;
+    margin-bottom: 15px; /* Jarak dari judul ke konten */
+}
+
+/* KUNCI: Aturan untuk kolom Tautan Cepat */
+.footer .column-centered {
+    text-align: center;
+}
+
+/* KUNCI: Merapikan link di Tautan Cepat */
+.footer .quick-links a {
+    display: block; /* Membuat link jadi vertikal */
+    padding: 1px 0; /* Memberi jarak antar link */
+    color: #00ffff;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 1.2rem;
+    width: max-content;
+}
+
+.footer .quick-links a:hover {
+    color: #ff00ff;
+    text-shadow: 0 0 5px #ff00ff;
+}
+
+/* Aturan untuk ikon Media Sosial */
+.footer .social-icons {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start; /* Lurus dengan judulnya */
+}
+
+.footer .social-icons a {
+    font-size: 2rem;
+    color: #f0f0f0;
+    transition: all 0.3s;
+}
+
+.footer .social-icons a:hover {
+    transform: scale(1.2);
+    color: #ffd700;
+}
+
+/* Garis pemisah dan copyright */
+.footer .copyright {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #888;
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #444;
+}
+
+/* --- RESPONSIVE LAYOUT --- */
+@media (max-width: 768px) {
+    .footer .columns {
+        /* KUNCI: Mengubah jadi vertikal di HP */
+        flex-direction: column;
+    }
+    
+    .footer .column {
+        /* Di HP, buat semua rata kiri */
+        text-align: left; 
+        min-width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .footer .social-icons {
+        /* Ikon tetap rata kiri */
+        justify-content: flex-start;
+    }
+}

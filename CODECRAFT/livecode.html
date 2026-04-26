@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dungeon Python Caster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="website icon" type="png" href="logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"></script>
+  
+  <style>
+    :root {
+      --bg-color: #1a1625;
+      --stone-dark: #221e2b;
+      --stone-light: #2f2b3a;
+      --accent-color: #905ea9;
+      --text-color: #e0d5f5;
+      --border-color: #5a516e;
+      --gold-border: #b8860b;
+      
+      /* Code Colors */
+      --code-bg: #110f13;
+      --green-magic: #4caf50;
+      --red-magic: #ff5252;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'VT323', monospace;
+      background-color: #111; 
+      background-image: linear-gradient(rgba(30, 30, 30, 0.85), rgba(30, 30, 30, 0.85)), url('bghome.png'); /* Pastikan file ini ada */
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column; /* Mengubah arah flex agar navbar tidak mengganggu */
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar .logo {
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        transform: translateY(-20%);
+        z-index: 101;
+    }
+
+    .navbar .logo img {
+        height: 200px;
+        width: auto;
+        display: block;
+    }
+
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px;
+        background-color: #1a1a1a;
+        border-bottom: 5px solid #8b4513; /* pixel border */
+    }
+
+    /* --- GAYA TOMBOL BATU DUNGEON --- */
+
+    .nav-btn {
+        /* Font & Layout */
+        font-family: 'Press Start 2P', cursive, monospace;
+        font-size: 10px; /* Sedikit dikecilkan agar muat */
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 15px;
+        cursor: pointer;
+        transition: all 0.1s;
+
+        /* WARNA BATU DASAR */
+        background-color: #4a4a5a; /* Abu-abu kebiruan gelap (batu dingin) */
+        color: #c0c0c0; /* Warna tulisan abu-abu terang (seperti pahatan) */
+        
+        /* EFEK 3D KOTAK (Tanpa Radius) */
+        border-radius: 0;
+        
+        /* Border Bevel (Pencahayaan Batu) */
+        border-top: 3px solid #7e7e8e;   /* Highlight (Cahaya dari atas) */
+        border-left: 3px solid #7e7e8e;
+        border-right: 3px solid #2a2a3a; /* Shadow (Bayangan) */
+        border-bottom: 3px solid #2a2a3a;
+        
+        /* Bayangan Drop Shadow kasar */
+        box-shadow: 4px 4px 0px #111; 
+        
+        /* Agar tombol tidak tumpang tindih */
+        margin-bottom: 4px; 
+    }
+
+    /* EFEK TEKAN (ACTIVE) */
+    .nav-btn:active {
+        transform: translate(3px, 3px); /* Tombol turun */
+        box-shadow: 0px 0px 0px #000;   /* Bayangan hilang */
+        
+        /* Membalik pencahayaan (efek cekung) */
+        border-top: 3px solid #2a2a3a;
+        border-left: 3px solid #2a2a3a;
+        border-right: 3px solid #7e7e8e;
+        border-bottom: 3px solid #7e7e8e;
+    }
+
+    /* --- WARNA RUNE (HOVER EFFECT) --- */
+    /* Saat di-hover, batu tetap abu-abu, tapi teks/ikon menyala */
+
+    /* Home: Menyala Oranye/Emas */
+    .home-btn:hover {
+        color: #ffcc00;
+        text-shadow: 0 0 5px #ffcc00; /* Efek glowing */
+        border-color: #ffcc00 #4a2c00 #4a2c00 #ffcc00; /* Border ikut beraksi */
+    }
+
+    /* Subscription: Menyala Biru Berlian */
+    .subscription-btn:hover {
+        color: #00ffff;
+        text-shadow: 0 0 5px #00ffff;
+        border-color: #00ffff #004455 #004455 #00ffff;
+    }
+
+    /* Achievements: Menyala Kuning Piala */
+    .achievements-btn:hover {
+        color: #ffea00;
+        text-shadow: 0 0 5px #ffea00;
+        border-color: #ffea00 #665500 #665500 #ffea00;
+    }
+
+    /* User Info: Menyala Ungu Magic */
+    .userinfo-btn:hover {
+        color: #d896ff;
+        text-shadow: 0 0 5px #d896ff;
+        border-color: #d896ff #440066 #440066 #d896ff;
+    }
+
+    /* --- 2. CONTAINER UTAMA (Scroll & Spacing Fix) --- */
+    .container {
+      margin-top: 100px; /* Memberi jarak agar tidak tertutup Navbar */
+      margin-bottom: 50px;
+      width: 90%;
+      max-width: 1000px;
+      background: var(--stone-light);
+      /* Border ganda ala RPG klasik */
+      border: 4px solid #463e55;
+      outline: 4px solid #1a1625; 
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+      padding: 30px;
+      position: relative;
+      border-radius: 4px;
+    }
+
+    /* --- 3. HEADER & JUDUL --- */
+    .dungeon-header {
+      text-align: center;
+      margin-bottom: 30px;
+      border-bottom: 2px dashed #5a516e;
+      padding-bottom: 20px;
+    }
+
+    .dungeon-title {
+      font-size: 64px; /* Lebih besar */
+      margin: 0;
+      color: #ffb74d;
+      /* Text shadow bertumpuk untuk efek 3D */
+      text-shadow: 
+        4px 4px 0 #8b0000,
+        -2px -2px 0 #6e0000;
+      letter-spacing: 4px;
+      line-height: 1;
+    }
+
+    .dungeon-subtitle {
+      font-size: 24px;
+      color: #a89bbd;
+      margin-top: 5px;
+      font-style: italic;
+    }
+
+    /* --- 4. AREA EDITOR (Layout) --- */
+    .editor-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      background: #221e2b; /* Latar belakang area kerja lebih gelap */
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .panel {
+      display: flex;
+      flex-direction: column;
+      border: 2px solid #5a516e;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    /* Bedakan warna border saat fokus */
+    .panel:focus-within {
+        border-color: #ffb74d;
+    }
+
+    .panel-label {
+      background: #463e55;
+      color: #fff;
+      padding: 8px 15px;
+      font-size: 22px;
+      border-bottom: 2px solid #2f2b3a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Input & Output Textarea */
+    .code-editor, .output-frame {
+      width: 100%;
+      height: 350px;
+      background: var(--code-bg);
+      border: none;
+      padding: 15px;
+      box-sizing: border-box;
+      resize: none;
+      outline: none;
+      font-family: 'VT323', monospace;
+      font-size: 24px; /* Font kode diperbesar sedikit agar terbaca */
+      line-height: 1.3;
+    }
+
+    /* Warna khusus text editor */
+    .code-editor { color: #00ff00; } /* Warna ala Monokai */
+    .output-frame { 
+        color: #a6e22e; /* Hijau terminal retro */
+        background: #0d0b0f;
+    }
+
+    /* Scrollbar Keren */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #1a1625; }
+    ::-webkit-scrollbar-thumb { background: #5a516e; border-radius: 0; }
+    ::-webkit-scrollbar-thumb:hover { background: #ffb74d; }
+
+    /* --- 5. TOMBOL AKSI (RUN/CLEAR) --- */
+    .button-group {
+      display: flex;
+      gap: 20px;
+      margin-top: 30px;
+      justify-content: center;
+    }
+
+    .pixel-btn {
+      font-family: 'VT323', monospace;
+      font-size: 28px;
+      padding: 10px 40px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      color: white;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+      
+      /* Efek Timbul (Bevel) Manual dengan Box Shadow */
+      box-shadow: 
+        inset 2px 2px 0 rgba(255,255,255,0.3),
+        inset -2px -2px 0 rgba(0,0,0,0.3),
+        0 6px 0 rgba(0,0,0,0.4); 
+      
+      transition: transform 0.1s;
+      border-radius: 4px;
+    }
+
+    .pixel-btn:active {
+      transform: translateY(6px); /* Turun saat diklik */
+      box-shadow: 
+        inset 2px 2px 0 rgba(0,0,0,0.3),
+        0 0 0 rgba(0,0,0,0);
+    }
+
+    .btn-run { background-color: #4caf50; }
+    .btn-run:hover { background-color: #55bd59; }
+
+    .btn-clear { background-color: #d32f2f; }
+    .btn-clear:hover { background-color: #e53935; }
+
+    .btn-run:disabled {
+        background-color: #555;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: translateY(6px);
+    }
+
+    /* --- DEKORASI (Tetap sama) --- */
+    .spider {
+      position: fixed;
+      top: 0; left: 15%;
+      font-size: 30px;
+      z-index: 50; /* Di bawah navbar (z-index 1000) */
+      animation: drop 5s ease-in-out infinite;
+    }
+    .web-line {
+      position: fixed;
+      top: 0; left: 15.8%;
+      width: 2px;
+      background: rgba(255,255,255,0.2);
+      z-index: 50;
+      animation: drop-line 5s ease-in-out infinite;
+    }
+    
+    .torch { position: absolute; font-size: 45px; animation: flicker 1.5s infinite; z-index: 20; }
+    .torch-left { top: 70px; left: -30px; transform: rotate(-15deg); }
+    .torch-right { top: 70px; right: -30px; transform: rotate(15deg); }
+
+    @keyframes flicker {
+      0% { filter: drop-shadow(0 0 10px #ff9d00); }
+      100% { filter: drop-shadow(0 0 25px #ff4500); }
+    }
+    @keyframes drop { 0%, 100% { transform: translateY(-50px); } 50% { transform: translateY(120px); } }
+    @keyframes drop-line { 0%, 100% { height: 0; } 50% { height: 135px; } }
+
+    /* Loading Overlay */
+    .loading-overlay {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(26, 22, 37, 0.95);
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        z-index: 100; font-size: 30px; color: #ffb74d;
+        border-radius: 4px;
+    }
+    .hidden { display: none; }
+
+    /* Responsive untuk HP */
+    @media (max-width: 768px) {
+        .editor-container { grid-template-columns: 1fr; }
+        .navbar { height: auto; flex-wrap: wrap; padding: 10px; }
+        .container { margin-top: 140px; width: 95%; padding: 15px; }
+        .dungeon-title { font-size: 42px; }
+        .torch { display: none; } /* Sembunyikan obor di HP agar tidak menutupi teks */
+    }
+
+    /* Footer */
+    .footer {
+        width: 100%;
+        background-color: #1a1a1a;
+        padding: 10px 20px 20px; /* Beri padding atas lebih banyak */
+        border-top: 4px solid #8b4513;
+    }
+
+    .footer .columns {
+        display: flex;
+        flex-wrap: wrap; /* Penting untuk mobile */
+        justify-content: space-between; /* Memberi jarak merata */
+        align-items: flex-start; /* KUNCI: Membuat semua rata atas */
+        margin-bottom: 30px;
+        gap: 20px; /* Memberi jarak jika wrap di layar kecil */
+    }
+
+    .footer .column {
+        /* KUNCI: Membuat 3 kolom sama rata di desktop */
+        flex: 1; 
+        min-width: 250px; /* Lebar minimum sebelum "turun" */
+        padding: 0 15px;
+    }
+
+    .footer .column h3 {
+        font-family: 'Press Start 2P', cursive;
+        color: #ffd700;
+        margin-bottom: 15px; /* Jarak dari judul ke konten */
+    }
+
+    /* KUNCI: Aturan untuk kolom Tautan Cepat */
+    .footer .column-centered {
+        text-align: center;
+    }
+
+    /* KUNCI: Merapikan link di Tautan Cepat */
+    .footer .quick-links a {
+        display: block; /* Membuat link jadi vertikal */
+        padding: 1px 0; /* Memberi jarak antar link */
+        color: #00ffff;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 1.2rem;
+        width: max-content;
+    }
+
+    .footer .quick-links a:hover {
+        color: #ff00ff;
+        text-shadow: 0 0 5px #ff00ff;
+    }
+
+    /* Aturan untuk ikon Media Sosial */
+    .footer .social-icons {
+        display: flex;
+        gap: 15px;
+        justify-content: flex-start; /* Lurus dengan judulnya */
+    }
+
+    .footer .social-icons a {
+        font-size: 2rem;
+        color: #f0f0f0;
+        transition: all 0.3s;
+    }
+
+    .footer .social-icons a:hover {
+        transform: scale(1.2);
+        color: #ffd700;
+    }
+
+    /* Garis pemisah dan copyright */
+    .footer .copyright {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #888;
+        padding-top: 20px;
+        margin-top: 20px;
+        border-top: 1px solid #444;
+    }
+
+    /* --- RESPONSIVE LAYOUT --- */
+    @media (max-width: 768px) {
+        .footer .columns {
+            /* KUNCI: Mengubah jadi vertikal di HP */
+            flex-direction: column;
+        }
+        
+        .footer .column {
+            /* Di HP, buat semua rata kiri */
+            text-align: left; 
+            min-width: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .footer .social-icons {
+            /* Ikon tetap rata kiri */
+            justify-content: flex-start;
+        }
+    }
+
+
+</style>
+</head>
+<body>
+  <nav class="navbar">
+        <div class="logo">
+            <a href="#home"><img src="logo.png" alt="CodeCraft Logo"></a>
+        </div>
+
+        <button class="nav-btn home-btn"><span>🏠 Home</span></button>
+        <button class="nav-btn subscription-btn"><span>💎 Subscription</span></button>
+        <button class="nav-btn achievements-btn"><span>🏆 Achievements</span></button>
+        <button class="nav-btn userinfo-btn"><span>👤 User Info</span></button>        
+  </nav>
+
+  <div class="web-line"></div>
+  <div class="spider">🕷️</div>
+
+  <div class="container">
+    <div class="torch torch-left">🔥</div>
+    <div class="torch torch-right">🔥</div>
+
+    <div class="dungeon-header">
+      <h1 class="dungeon-title">DUNGEON PY-CASTER</h1>
+      <div class="dungeon-subtitle">Mantrai Kode Python</div>
+    </div>
+
+    <div class="editor-container">
+      <div class="panel">
+        <div class="panel-label">
+          <span>📜 Grimoire (Input)</span>
+          <span>🐍</span>
+        </div>
+        <textarea class="code-editor" id="codeEditor" spellcheck="false">
+# Contoh Mantra Python
+def sapa_dungeon(nama):
+    print(f"Selamat datang di Dungeon, {nama}!")
+    print("Hati-hati dengan laba-laba...")
+
+for i in range(3):
+    print(f"Menyalakan obor ke-{i+1} 🔥")
+
+sapa_dungeon("Petualang")
+        </textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-label">
+          <span>🔮 Crystal Ball (Output)</span>
+          <span id="statusIcon">⚪</span>
+        </div>
+        <div class="output-frame" id="outputFrame">Menunggu mantra dirapal...</div>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button class="pixel-btn btn-run" id="runButton" disabled>⏳ Memuat Python...</button>
+      <button class="pixel-btn btn-clear" id="clearButton">🗑 Hapus Mantra</button>
+    </div>
+
+    <div id="loader" class="loading-overlay">
+      <div>⚡ Memanggil Roh Python...</div>
+      <div style="font-size: 20px; margin-top: 10px; color: #fff;">(Mohon tunggu sebentar)</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+      <div class="columns">
+          <div class="column">
+              <h3>CodeCraft</h3>
+              <p>Platform edukasi Python interaktif berbasis literasi digital matematis.</p>
+          </div>
+              <div class="column">
+                  <h3>Tautan Cepat</h3>
+
+                  <div class="quick-links">
+                      <a href="#home">Home</a>
+                      <a href="#features">Subscription</a>
+                      <a href="#contact">Achievements</a>
+                      <a href="#">User Info</a>
+                      <a href="#">About Us</a>
+                  </div>
+              </div>
+          <div class="column">
+              <h3>Media Sosial</h3>
+              <div class="social-icons">
+                  <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                  <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                  <a href="#" aria-label="Github"><i class="fab fa-github"></i></a>
+              </div>
+          </div>
+      </div>
+      <div class="copyright">
+          © 2025 CodeCraft - Kelompok 1, Universitas Negeri Malang.
+      </div>
+  </footer>
+
+  <script>
+    document.querySelector(".home-btn").addEventListener("click", function() {
+            window.location.href = "Home.html"; 
+        });
+
+
+    const codeEditor = document.getElementById('codeEditor');
+    const outputFrame = document.getElementById('outputFrame');
+    const runButton = document.getElementById('runButton');
+    const clearButton = document.getElementById('clearButton');
+    const statusIcon = document.getElementById('statusIcon');
+    const loader = document.getElementById('loader');
+
+    let pyodide;
+
+    // 1. Inisialisasi Pyodide (Python di Browser)
+    async function main() {
+      try {
+        pyodide = await loadPyodide();
+        // Setup output capture
+        loader.classList.add('hidden');
+        runButton.innerText = "▶ RAPAL MANTRA (RUN)";
+        runButton.disabled = false;
+        statusIcon.innerText = "🟢"; // Ready
+      } catch (err) {
+        outputFrame.innerText = "Gagal memuat Python: " + err;
+        loader.innerText = "❌ Gagal Memuat Sistem";
+      }
+    }
+    main();
+
+    // 2. Fungsi Menjalankan Kode
+    async function runCode() {
+      const code = codeEditor.value;
+      outputFrame.innerText = ""; // Reset output
+      statusIcon.innerText = "⚡"; // Processing
+
+      try {
+        // Kita redirect stdout (print) agar muncul di div output
+        pyodide.setStdout({
+          batched: (msg) => {
+            outputFrame.innerText += msg + "\n";
+          }
+        });
+
+        await pyodide.runPythonAsync(code);
+        statusIcon.innerText = "🟢";
+      } catch (err) {
+        // Menangani Error Python
+        outputFrame.innerText += "\n☠️ ERROR MANTRA:\n" + err;
+        statusIcon.innerText = "🔴";
+      }
+    }
+
+    // 3. Fungsi Clear
+    function clearCode() {
+      codeEditor.value = '';
+      outputFrame.innerText = 'Menunggu mantra dirapal...';
+      statusIcon.innerText = "🟢";
+      codeEditor.focus();
+    }
+
+    // Event Listeners
+    runButton.addEventListener('click', runCode);
+    clearButton.addEventListener('click', clearCode);
+
+    // Shortcut Ctrl+Enter untuk Run
+    codeEditor.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.key === 'Enter') {
+        if (!runButton.disabled) runCode();
+      }
+    });
+
+    // Tab indentation support in textarea
+    codeEditor.addEventListener('keydown', function(e) {
+      if (e.key == 'Tab') {
+        e.preventDefault();
+        var start = this.selectionStart;
+        var end = this.selectionEnd;
+        this.value = this.value.substring(0, start) +
+          "    " + this.value.substring(end);
+        this.selectionStart = this.selectionEnd = start + 4;
+      }
+    });
+  </script>
+</body>
+</html>
